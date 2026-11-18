@@ -7,6 +7,8 @@ import { readFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createStore } from './state.mjs';
+import { createRunner } from './runner.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const LOOPBACK_HOST = '127.0.0.1';
@@ -18,6 +20,7 @@ const UNI_PY = '/home/rodri/University/_tools/uni.py';
 const UNIVERSITY_ROOT = '/home/rodri/University';
 const REDACTED = '[REDACTED]';
 const NO_EVIDENCE = 'no local evidence found — check Canvas?';
+const BOT_IDS = new Set(['conductor', 'frontend', 'copy', 'tests']);
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -184,6 +187,17 @@ async function handleAsk(request, response, deps) {
   if (question.length > MAX_QUESTION_CHARS)
     return json(response, { error: `question exceeds ${MAX_QUESTION_CHARS} characters` }, 400);
 
+  if (deps.runner) {
+    const botId = BOT_IDS.has(payload.botId) ? payload.botId : 'conductor';
+    const holder = typeof payload.holder === 'string' && payload.holder.length <= 64
+      ? sanitize(payload.holder) : 'web';
+    const result = await deps.runner.ask({ botId, question, holder });
+    if (!result.ok && result.status === 'running')
+      return json(response, { error: 'running', botId, holder }, 409);
+    if (!result.ok) return json(response, { error: 'runner unavailable', botId }, 502);
+    return json(response, normalizeAsk(result, question));
+  }
+
   const run = await runCli(['ask', question, '--json'], deps);
   if (!run.ok) return json(response, await askViaRg(question, deps));
   return json(response, normalizeAsk(parseJson(run.stdout), question));
@@ -333,6 +347,19 @@ async function serveStatic(request, response, pathname) {
 /* ── service / router ─────────────────────────────────────────────── */
 
 export function createUniBotService(deps = {}) {
+  const state = deps.state || createStore();
+  // The OpenCode runner is opt-in so existing deterministic tests never spawn a model.
+  const runner = deps.runner || (process.env.UNIBOT_USE_OPENCODE === '1'
+    ? createRunner({
+        state,
+        cwd: deps.universityRoot || UNIVERSITY_ROOT,
+        opencodeBin: process.env.UNIBOT_OPENCODE_BIN || 'opencode',
+        agent: process.env.UNIBOT_AGENT || undefined,
+        model: process.env.UNIBOT_MODEL || undefined,
+      })
+    : null);
+  deps.state = state;
+  deps.runner = runner;
   const server = createServer(async (request, response) => {
     try {
       const url = new URL(request.url, 'http://127.0.0.1');
@@ -345,6 +372,26 @@ export function createUniBotService(deps = {}) {
         return await handleBrief(request, response, deps);
       if (path === '/api/doctor' && request.method === 'POST')
         return await handleDoctor(request, response, deps);
+      if (path === '/api/fork' && request.method === 'POST') {
+        if (!deps.runner) return json(response, { error: 'runner not enabled' }, 501);
+        const body = parseJson(await requestBody(request));
+        const botId = BOT_IDS.has(body?.botId) ? body.botId : 'conductor';
+        const holder = typeof body?.holder === 'string' && body.holder.length <= 64
+          ? sanitize(body.holder) : 'web';
+        const result = await deps.runner.fork({ botId, holder });
+        if (!result.ok)
+          return json(response, { error: result.status }, result.status === 'running' ? 409 : 502);
+        return json(response, result);
+      }
+      if (path === '/api/sessions' && request.method === 'GET')
+        return json(response, deps.runner ? deps.runner.sessions() : {});
+      if (path === '/api/changes' && request.method === 'GET') {
+        const since = Number(url.searchParams.get('since') ?? 0) || 0;
+        const limit = Number(url.searchParams.get('limit') ?? 200) || 200;
+        return json(response, await deps.state.changes({ since, limit }));
+      }
+      if (path === '/api/verify' && request.method === 'GET')
+        return json(response, await deps.state.verifyArtifacts(deps.universityRoot || UNIVERSITY_ROOT));
       if (path.startsWith('/api/'))
         return json(response, { error: 'not found' }, 404);
       if (request.method === 'GET' || request.method === 'HEAD')

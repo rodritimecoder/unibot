@@ -84,6 +84,40 @@ fabricated source. Every `leads[].label` must match `[path:line]` or `[MM:SS]`.
 `render()`, `send(text)`, `switchBot(id)`, `setDemoState("stale"|"auth-expired"|"ok")`,
 `setHealth(auth)`, `bots`, `briefActions`, `citeChip()`, `escapeHtml()`, `state`.
 
+## Slice 4 — local coordination + OpenCode runner
+
+LeaseBox-shaped coordination, kept entirely local: no Durable Objects, R2, or
+distributed scheduler.
+
+- `state.mjs` — `createStore()` under `~/.local/state/uni-bot/` (override with
+  `UNIBOT_STATE_DIR`). Per-path lease with TTL + SHA-256 etag: a write needs
+  **both** a live lease and a matching `expectedEtag` (`null` means absent).
+  Refusals are explicit — `no-lease` / `held-by-other` / `stale` / `too-large` /
+  `unsafe-path`. Per-bot turn leases give `409 running` for concurrent turns.
+  Every write appends `{seq, op, path, etag, version, holder, at}` to a compacted
+  `changes.jsonl`; `verifyArtifacts()` is a read-only drift check.
+- `runner.mjs` — one persistent `opencode run --format json --session <id>`
+  session per bot (spawned with argv, never a shell). Streams text deltas,
+  captures session IDs, extracts `[path:line]` / `[MM:SS]` citations, and
+  refuses a second turn while one is running. `fork()` uses `--session <parent>
+  --fork`. Timeout kills with SIGTERM only. Inject `UNIBOT_OPENCODE_BIN` for
+  tests; no real model is called in the test suite.
+- `committer.mjs` — `node committer.mjs run` replays recorded artifact writes
+  into `git-sync guarded-commit` on `UNIBOT_REPO` (default
+  `/home/rodri/University`); `node committer.mjs verify` fails on drift. Git
+  stays the record.
+- **Opt-in**: set `UNIBOT_USE_OPENCODE=1` on `server.mjs` to route `/api/ask`
+  through the runner. Without it, the deterministic `uni`/`rg` path is used.
+  `brief` and `doctor` are **never** model-driven. New routes: `/api/fork`,
+  `/api/sessions`, `/api/changes`, `/api/verify`.
+
+Live run with the OpenCode runner:
+
+```sh
+UNIBOT_USE_OPENCODE=1 node pages/uni-bot/server.mjs
+# optional: UNIBOT_AGENT=<agent> UNIBOT_MODEL=provider/model#variant
+```
+
 ## Verify
 
 ```sh
@@ -91,10 +125,15 @@ node --check pages/uni-bot/app.js
 node --check pages/uni-bot/sprites.js
 node --check pages/uni-bot/server.mjs
 node --check pages/uni-bot/bridge.js
-node --test  pages/uni-bot/test.mjs
-node --test  pages/uni-bot/routine.test.mjs
-node --test  pages/uni-bot/server.test.mjs
+node --check pages/uni-bot/state.mjs
+node --check pages/uni-bot/runner.mjs
+node --check pages/uni-bot/committer.mjs
+node --test  pages/uni-bot/*.test.mjs
 ```
+
+All 44 tests pass. `runner.test.mjs`, `state.test.mjs` and
+`runner-integration.test.mjs` use temp dirs and injected fakes — no Canvas,
+network, or real model calls.
 
 `server.test.mjs` injects a fake CLI via `UNIBOT_CLI_FAKE` — no real Canvas,
 network, or `uni` calls. Verify the live server with
