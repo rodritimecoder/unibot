@@ -122,12 +122,25 @@
     ]
   };
 
+  /* Deterministic local run history — seeded only, never fetched or written. */
+  const RUN_HISTORY = [
+    { date: "Nov 6", time: "7:00 AM", summary: "Archived 38 newsletters, drafted 4 replies, summarised 2 deadlines inside 7 days." },
+    { date: "Nov 5", time: "7:00 AM", summary: "Archived 31 newsletters, drafted 3 replies, flagged 1 deadline inside 7 days." },
+    { date: "Nov 4", time: "7:00 AM", summary: "Archived 42 newsletters, drafted 6 replies, summarised 3 deadlines inside 7 days." }
+  ];
+
   /* ── runtime state ──────────────────────────────────────────────── */
   const state = {
     activeBot: "conductor",
     doctor: { ok: true, auth: "ok", canvas: "read-only" },
     staleBrief: false,
-    messages: []
+    messages: [],
+    routine: {
+      active: true,
+      name: "Morning sweep",
+      instruction: "Archive yesterday's newsletters, draft replies for anything urgent, and summarise any deadlines inside 7 days.",
+      triggers: [{ days: "weekdays", time: "07:00 AM" }]
+    }
   };
 
   const settle = function () {
@@ -452,6 +465,156 @@
     });
   }
 
+  /* ── routine pane: a local control surface, never a write path ──── */
+  let routineNoteTimer = null;
+
+  function showSavedLocally() {
+    const note = document.getElementById("routineNote");
+    if (!note) return;
+    note.textContent = "saved locally";
+    if (routineNoteTimer) clearTimeout(routineNoteTimer);
+    routineNoteTimer = setTimeout(function () {
+      note.textContent = "";
+      routineNoteTimer = null;
+    }, 2400);
+  }
+
+  function setRoutineOpen(open) {
+    const pane = document.getElementById("routine");
+    const backdrop = document.getElementById("routineBackdrop");
+    const toggle = document.getElementById("routineToggle");
+    if (pane) pane.classList.toggle("is-open", Boolean(open));
+    if (backdrop) backdrop.classList.toggle("is-open", Boolean(open));
+    if (toggle) toggle.setAttribute("aria-expanded", String(Boolean(open)));
+    if (open) {
+      const close = document.getElementById("routineClose");
+      if (close) close.focus();
+    }
+  }
+
+  function closeRoutine() { setRoutineOpen(false); }
+
+  function selectRun(index) {
+    const entry = RUN_HISTORY[index];
+    const detail = document.getElementById("runDetail");
+    if (!entry || !detail) return;
+    detail.textContent = entry.date + ", " + entry.time + " — " + entry.summary;
+    document.querySelectorAll(".run-row").forEach(function (row) {
+      row.classList.toggle("is-selected", Number(row.dataset.run) === index);
+    });
+  }
+
+  function collectRoutineForm() {
+    const name = document.getElementById("routineName");
+    const instruction = document.getElementById("routineInstruction");
+    const active = document.getElementById("routineActive");
+    if (name) state.routine.name = name.value;
+    if (instruction) state.routine.instruction = instruction.value;
+    if (active) state.routine.active = Boolean(active.checked);
+    state.routine.triggers = Array.prototype.map.call(
+      document.querySelectorAll("#triggerList .trigger"),
+      function (card) {
+        const selects = card.querySelectorAll("select");
+        return {
+          days: selects[0] ? selects[0].value : "weekdays",
+          time: selects[1] ? selects[1].value : "07:00 AM"
+        };
+      }
+    );
+  }
+
+  function triggerCardHtml() {
+    return '<div class="trigger">' +
+      '<div class="trigger__row">' +
+        '<span class="trigger__text">Weekdays at 07:00 AM</span>' +
+        '<button type="button" class="trigger__remove" aria-label="Remove trigger">&times;</button>' +
+      '</div>' +
+      '<div class="trigger__controls">' +
+        '<select class="field__input trigger__select" aria-label="Days">' +
+          '<option value="weekdays" selected>Weekdays</option>' +
+          '<option value="daily">Every day</option>' +
+          '<option value="monday">Monday</option>' +
+          '<option value="friday">Friday</option>' +
+        '</select>' +
+        '<select class="field__input trigger__select" aria-label="Time">' +
+          '<option value="07:00 AM" selected>07:00 AM</option>' +
+          '<option value="08:00 AM">08:00 AM</option>' +
+          '<option value="06:30 AM">06:30 AM</option>' +
+        '</select>' +
+      '</div>' +
+    '</div>';
+  }
+
+  async function runTest() {
+    const button = document.getElementById("routineTest");
+    if (button) button.disabled = true;
+    try {
+      const brief = await window.UniBotBridge.brief();
+      state.messages.push({ t: "sep", text: "Routine test run · " + state.routine.name });
+      state.messages.push({ t: "assistant", html: briefHtml(brief) });
+      renderThread();
+    } catch (error) {
+      state.messages.push({
+        t: "assistant",
+        html: "<p>test run failed — nothing was saved or scheduled.</p>" +
+          '<p><span class="chip chip--ro">LOCAL ONLY</span></p>'
+      });
+      renderThread();
+    } finally {
+      if (button) button.disabled = false;
+    }
+  }
+
+  function bindRoutine() {
+    const active = document.getElementById("routineActive");
+    const del = document.getElementById("routineDelete");
+    const save = document.getElementById("routineSave");
+    const test = document.getElementById("routineTest");
+    const close = document.getElementById("routineClose");
+    const toggle = document.getElementById("routineToggle");
+    const backdrop = document.getElementById("routineBackdrop");
+    const list = document.getElementById("triggerList");
+    const add = document.getElementById("addTrigger");
+
+    if (active) active.addEventListener("change", function () {
+      state.routine.active = Boolean(active.checked);
+      showSavedLocally();
+    });
+    if (del) del.addEventListener("click", showSavedLocally);
+    if (save) save.addEventListener("click", function () {
+      collectRoutineForm();
+      showSavedLocally();
+    });
+    if (test) test.addEventListener("click", function () { runTest(); });
+
+    if (close) close.addEventListener("click", closeRoutine);
+    if (toggle) toggle.addEventListener("click", function () {
+      const pane = document.getElementById("routine");
+      setRoutineOpen(!(pane && pane.classList.contains("is-open")));
+    });
+    if (backdrop) backdrop.addEventListener("click", closeRoutine);
+
+    if (list) list.addEventListener("click", function (event) {
+      const remove = event.target.closest(".trigger__remove");
+      if (!remove) return;
+      const card = remove.closest(".trigger");
+      if (card) card.remove();
+      showSavedLocally();
+    });
+    if (add && list) add.addEventListener("click", function () {
+      list.insertAdjacentHTML("beforeend", triggerCardHtml());
+      showSavedLocally();
+    });
+
+    document.querySelectorAll(".run-row").forEach(function (row) {
+      row.addEventListener("click", function () { selectRun(Number(row.dataset.run)); });
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeRoutine();
+    });
+  }
+
   /* ── public render API (UI stays untouched when bridge is swapped) ─ */
   window.UniBotBridge = UniBotBridge;
   window.UniBot = {
@@ -476,5 +639,6 @@
   state.messages = (SEEDS[state.activeBot] || []).map(function (m) { return Object.assign({}, m); });
   renderThread();
   bind();
+  bindRoutine();
   syncSend();
 })();

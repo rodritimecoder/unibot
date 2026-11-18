@@ -81,6 +81,9 @@
           <canvas class="header-pill__sprite" data-header-bot="tests" data-sprite="tests" data-mood="idle" aria-hidden="true" hidden></canvas>
           <span class="header-pill__name" id="headerName">Conductor</span>
           <span class="header-pill__role" id="headerRole">Briefs &amp; Course Lead</span>
+          <button type="button" class="icon-btn routine-toggle" id="routineToggle" aria-label="Open routine" aria-expanded="false" aria-controls="routine">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/><circle cx="7" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="13" cy="10" r="1.5" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.5" fill="currentColor" stroke="none"/></svg>
+          </button>
         </div>
       </header>
 
@@ -117,6 +120,85 @@
         </div>
       </div>
     </main>
+
+    <div class="routine-backdrop" id="routineBackdrop" aria-hidden="true"></div>
+
+    <aside class="routine" id="routine" aria-label="Routine">
+      <header class="routine-header">
+        <span class="routine-title">Routine</span>
+        <button type="button" class="icon-btn routine-close" id="routineClose" aria-label="Close routine">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+        </button>
+      </header>
+
+      <div class="routine__scroll">
+        <div class="routine__toolbar">
+          <label class="toggle" for="routineActive">
+            <input type="checkbox" id="routineActive" checked>
+            <span class="toggle__track" aria-hidden="true"><span class="toggle__knob"></span></span>
+            <span class="toggle__label">Active</span>
+          </label>
+          <div class="routine__actions">
+            <button type="button" class="btn btn--ghost" id="routineDelete">Delete</button>
+            <button type="button" class="btn btn--ghost" id="routineTest">Test run</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="routineName">Name</label>
+          <input class="field__input" type="text" id="routineName" value="Morning sweep">
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="routineInstruction">Instruction</label>
+          <textarea class="field__input field__textarea" id="routineInstruction" rows="5">Archive yesterday's newsletters, draft replies for anything urgent, and summarise any deadlines inside 7 days.</textarea>
+        </div>
+
+        <section class="when" aria-label="When to run">
+          <div class="when__head">
+            <span class="field__label">When to run</span>
+            <span class="when__tz">Australia/Sydney</span>
+          </div>
+          <div class="trigger-list" id="triggerList">
+            <div class="trigger">
+              <div class="trigger__row">
+                <span class="trigger__text">Weekdays at 07:00 AM</span>
+                <button type="button" class="trigger__remove" aria-label="Remove trigger">&times;</button>
+              </div>
+              <div class="trigger__controls">
+                <select class="field__input trigger__select" aria-label="Days">
+                  <option value="weekdays" selected>Weekdays</option>
+                  <option value="daily">Every day</option>
+                  <option value="monday">Monday</option>
+                  <option value="friday">Friday</option>
+                </select>
+                <select class="field__input trigger__select" aria-label="Time">
+                  <option value="07:00 AM" selected>07:00 AM</option>
+                  <option value="08:00 AM">08:00 AM</option>
+                  <option value="06:30 AM">06:30 AM</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn--ghost add-trigger" id="addTrigger">+ Add trigger</button>
+        </section>
+
+        <div class="routine__save">
+          <button type="button" class="btn btn--primary" id="routineSave">Save</button>
+          <span class="routine__note" id="routineNote" role="status" aria-live="polite"></span>
+        </div>
+
+        <section class="run-history" aria-label="Run history">
+          <h2 class="run-history__title">Run history</h2>
+          <ul class="run-list" id="runList">
+            <li><button type="button" class="run-row" data-run="0"><span class="run-row__date">Nov 6</span><span class="run-row__time">7:00 AM</span><span class="run-row__more" aria-hidden="true">&gt;</span></button></li>
+            <li><button type="button" class="run-row" data-run="1"><span class="run-row__date">Nov 5</span><span class="run-row__time">7:00 AM</span><span class="run-row__more" aria-hidden="true">&gt;</span></button></li>
+            <li><button type="button" class="run-row" data-run="2"><span class="run-row__date">Nov 4</span><span class="run-row__time">7:00 AM</span><span class="run-row__more" aria-hidden="true">&gt;</span></button></li>
+          </ul>
+          <div class="run-detail" id="runDetail" aria-live="polite"></div>
+        </section>
+      </div>
+    </aside>
   </div>
 
   <script src="sprites.js"></script>
