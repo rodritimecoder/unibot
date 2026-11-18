@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uni Bot — source-grounded study chat</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="rail" id="rail" aria-label="Personal bots">
+      <div class="utility-bar" aria-label="Utilities">
+        <button type="button" class="utility-btn" aria-label="Search">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8.5" cy="8.5" r="4.5"/><path d="M12 12l4 4"/></svg>
+        </button>
+        <button type="button" class="utility-btn" aria-label="New bot">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+        </button>
+        <button type="button" class="utility-btn" aria-label="Notifications">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 13V8a5 5 0 0 1 10 0v5l1.5 2h-13L5 13Z"/><path d="M8 16a2 2 0 0 0 4 0"/></svg>
+        </button>
+        <button type="button" class="utility-btn" aria-label="Toggle panel">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="2"/><path d="M7.5 3v14"/></svg>
+        </button>
+      </div>
+
+      <div class="section-label">
+        <span>Personal</span>
+        <span class="section-label__meta">4 bots</span>
+      </div>
+
+      <nav class="bot-list" id="botList" aria-label="Bot threads">
+        <button type="button" class="bot-row is-active" data-bot="conductor">
+          <canvas class="bot-row__sprite" data-sprite="conductor" data-mood="idle" aria-hidden="true"></canvas>
+          <span class="bot-row__body">
+            <span class="bot-row__top"><span class="bot-row__name">Conductor</span><span class="bot-row__time">7:30 AM</span></span>
+            <span class="bot-row__snippet">07:30 brief ready. 5 deadlines inside 7d, 1 flagged…</span>
+          </span>
+        </button>
+        <button type="button" class="bot-row" data-bot="frontend">
+          <canvas class="bot-row__sprite" data-sprite="frontend" data-mood="idle" aria-hidden="true"></canvas>
+          <span class="bot-row__body">
+            <span class="bot-row__top"><span class="bot-row__name">Frontend</span><span class="bot-row__time">7:12 AM</span></span>
+            <span class="bot-row__snippet">wk07 lecture keyframes ocr'd. 14 slides filed to 48521…</span>
+          </span>
+        </button>
+        <button type="button" class="bot-row" data-bot="copy">
+          <canvas class="bot-row__sprite" data-sprite="copy" data-mood="idle" aria-hidden="true"></canvas>
+          <span class="bot-row__body">
+            <span class="bot-row__top"><span class="bot-row__name">Copy</span><span class="bot-row__time">6:48 AM</span></span>
+            <span class="bot-row__snippet">drafted 48521 cornell sheet. 12 source quotes linked…</span>
+          </span>
+        </button>
+        <button type="button" class="bot-row" data-bot="tests">
+          <canvas class="bot-row__sprite" data-sprite="tests" data-mood="idle" aria-hidden="true"></canvas>
+          <span class="bot-row__body">
+            <span class="bot-row__top"><span class="bot-row__name">Tests</span><span class="bot-row__time">6:30 AM</span></span>
+            <span class="bot-row__snippet">verified 18/18 citations. doctor green, canvas auth ok.</span>
+          </span>
+        </button>
+      </nav>
+
+      <div class="rail-footer">
+        <span class="chip chip--ro">CANVAS RO</span>
+        <span class="chip chip--ok" id="doctorChip">DOCTOR OK</span>
+      </div>
+    </aside>
+
+    <div class="rail-backdrop" id="railBackdrop" aria-hidden="true"></div>
+
+    <main class="chat">
+      <header class="chat-header">
+        <div class="header-pill">
+          <button type="button" class="icon-btn drawer-toggle" id="drawerToggle" aria-label="Open bot list">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="2"/><path d="M7.5 3v14"/></svg>
+          </button>
+          <canvas class="header-pill__sprite" data-header-bot="conductor" data-sprite="conductor" data-mood="idle" aria-hidden="true"></canvas>
+          <canvas class="header-pill__sprite" data-header-bot="frontend" data-sprite="frontend" data-mood="idle" aria-hidden="true" hidden></canvas>
+          <canvas class="header-pill__sprite" data-header-bot="copy" data-sprite="copy" data-mood="idle" aria-hidden="true" hidden></canvas>
+          <canvas class="header-pill__sprite" data-header-bot="tests" data-sprite="tests" data-mood="idle" aria-hidden="true" hidden></canvas>
+          <span class="header-pill__name" id="headerName">Conductor</span>
+          <span class="header-pill__role" id="headerRole">Briefs &amp; Course Lead</span>
+        </div>
+      </header>
+
+      <div class="stream" id="stream">
+        <div class="stream__inner" id="thread"></div>
+      </div>
+
+      <div class="composer-dock">
+        <div class="quick-menu" id="quickMenu" role="menu" aria-label="Quick actions">
+          <button type="button" data-action="brief" role="menuitem">Run brief</button>
+          <button type="button" data-action="doctor" role="menuitem">Run doctor</button>
+          <button type="button" data-action="zoom" role="menuitem">Paste Zoom URL</button>
+        </div>
+        <form class="composer" id="composerForm">
+          <button type="button" class="icon-btn" id="quickToggle" aria-label="Quick actions" aria-expanded="false">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+          </button>
+          <textarea id="composerInput" rows="1" placeholder="Message Conductor..." aria-label="Message"></textarea>
+          <button type="submit" class="icon-btn icon-btn--send" id="sendBtn" aria-label="Send">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="source-preview" id="sourcePreview" role="dialog" aria-modal="true" aria-label="Source preview">
+        <div class="source-preview__card">
+          <div class="source-preview__head">
+            <span class="source-preview__label">source preview</span>
+            <button type="button" class="icon-btn" id="sourceClose" aria-label="Close source preview">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+            </button>
+          </div>
+          <pre class="source-preview__code" id="sourceCode"></pre>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="sprites.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

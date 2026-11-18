@@ -1,0 +1,68 @@
+/* uni-bot — design tokens
+   Exact asset reuse + dark chat surface tokens from the locked design contract.
+   Every colour/font/radius/motion consumed by styles.css lives here. */
+
+:root {
+  /* ── reused semantic hexes (glitch-console, verbatim) ───────────── */
+  --coral: #e17c51;
+  --coral-hi: #f39f7e;
+  --blue: #62a5ea;
+  --pink: #dd6b95;
+  --mint: #6fcbbf;
+  --violet: #7848f6;
+  --yellow: #f2c94c;
+  --red: #ee3d19;
+  --text: #e5e4eb;
+  --text-2: #b4b4c0;
+  --dim: #8c8c98;
+
+  /* sprites.js reads these via getComputedStyle. --paper is deliberately
+     mapped to primary ink so thinking particles never render cream. */
+  --paper: var(--text);
+  --spawn-flash: var(--text);
+  --font-mono: "FantasqueSansM Nerd Font Mono", "Fantasque Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+  --snap: 33ms;
+  --hold-min: 66ms;
+  --hold-typical: 330ms;
+  --hold-max: 660ms;
+  --sprite-w: 22;
+  --sprite-h: 18;
+
+  /* ── new dark chat surfaces ─────────────────────────────────────── */
+  --bg-canvas: #0c0d10;
+  --bg-rail: #111216;
+  --bg-elevated: #1b1c22;
+  --bg-hover: #17181e;
+  --bg-composer: #18191f;
+  --border-subtle: #22232b;
+  --border-control: #2a2b34;
+  --bg-sent: var(--violet);
+  --on-sent: #ffffff;
+
+  /* composited helpers (no opaque cream, no offset shadows) */
+  --bg-pill: rgba(27, 28, 34, 0.82);
+  --overlay-bg: rgba(0, 0, 0, 0.62);
+  --btn-bg: #2b2c35;
+  --chip-cite-bg: #252630;
+  --chip-stale-bg: #2b2012;
+  --chip-err-bg: #281414;
+  --chip-ok-bg: #132624;
+
+  /* ── typography ─────────────────────────────────────────────────── */
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --fs-chip: 11.5px;
+  --fs-date: 12px;
+  --fs-snippet: 13px;
+  --fs-name: 14px;
+  --fs-prose: 15px;
+
+  /* ── radii ──────────────────────────────────────────────────────── */
+  --r-row: 12px;
+  --r-bubble: 18px;
+  --r-bubble-user: 20px;
+  --r-pill: 9999px;
+  --r-chip: 6px;
+
+  /* ── motion ─────────────────────────────────────────────────────── */
+  --motion-ui: 120ms ease-out;
+}
