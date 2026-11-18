@@ -1,0 +1,156 @@
+{
+  "name": "uni-bot-v1",
+  "created_at": "2026-11-18T15:18:50Z",
+  "phase": "VERIFIED",
+  "aligned": true,
+  "aligned_at": "2026-11-18T15:58:32Z",
+  "planned": true,
+  "dispatched": true,
+  "realignments": 2,
+  "realign_count": 2,
+  "planned_at": "2026-11-18T15:58:32Z",
+  "briefs": [
+    ".apiv/uni-bot-v1/brief_1.md",
+    ".apiv/uni-bot-v1/brief_2.md",
+    ".apiv/uni-bot-v1/brief_3.md",
+    ".apiv/uni-bot-v1/brief_4.md",
+    ".apiv/uni-bot-v1/brief_5.md",
+    ".apiv/uni-bot-v1/brief_6.md"
+  ],
+  "last_brief": ".apiv/uni-bot-v1/brief_6.md",
+  "dispatches": 6,
+  "dispatched_at": "2026-11-18T16:05:51Z",
+  "return_vs_file": {
+    "expected": [
+      "pages/uni-bot/server.mjs",
+      "pages/uni-bot/committer.mjs",
+      "pages/uni-bot/runner-integration.test.mjs",
+      "pages/uni-bot/README.md"
+    ],
+    "changed": [
+      "pages/uni-bot/README.md",
+      "pages/uni-bot/committer.mjs",
+      "pages/uni-bot/runner-integration.test.mjs",
+      "pages/uni-bot/server.mjs"
+    ]
+  },
+  "expected": [
+    "pages/uni-bot/server.mjs",
+    "pages/uni-bot/committer.mjs",
+    "pages/uni-bot/runner-integration.test.mjs",
+    "pages/uni-bot/README.md"
+  ],
+  "changed": [
+    "pages/uni-bot/README.md",
+    "pages/uni-bot/committer.mjs",
+    "pages/uni-bot/runner-integration.test.mjs",
+    "pages/uni-bot/server.mjs"
+  ],
+  "changed_files": [
+    "pages/uni-bot/README.md",
+    "pages/uni-bot/committer.mjs",
+    "pages/uni-bot/runner-integration.test.mjs",
+    "pages/uni-bot/server.mjs"
+  ],
+  "verify_levels": {
+    "lint": {
+      "status": "pass",
+      "reason": "slice 4 local coordination + OpenCode runner verified across all five levels",
+      "evidence": "lint: node --check on server.mjs, state.mjs, runner.mjs, committer.mjs, bridge.js, app.js, sprites.js all exit 0. unit: node --test across all six test files -> 44/44 pass (state 9: parallel leases, etag staleness, turn leases, atomic writes, log cursor/resync, drift; runner 9: lease lifecycle, 409 refusal, session reuse, fork, streamed deltas, citations, argv-only safety, SIGTERM timeout; integration 5: runner-backed ask shape, 409 concurrent turn, changes/verify routes, fork endpoint, committer verify; existing 21 unchanged). integration: live loopback server /api/health ok, /api/changes {entries:[],nextCursor:0,resync:false}, /api/verify {ok:true,drift:[]}; playwright-rs loaded live page with sprites.js,app.js,bridge.js and all 4 bots. walkthrough: /tmp/opencode/unibot-three-pane.png inspected at 1440px \u2014 unchanged three-pane shell after backend wiring. tours: CDP 1440x900 grid 272/848/320 no overflow; 480x900 scrollWidth==innerWidth==480, both drawers fully hidden, toggles present, composer 456px; reduced-motion reload -> 4 bots, 8 sprites, 0 wait-spawns. brief/doctor remain deterministic; runner is opt-in via UNIBOT_USE_OPENCODE=1; no real model called in tests. Re-alignment 2 recorded for local-coordination boundary.",
+      "recorded_at": "2026-11-18T16:06:36Z"
+    },
+    "unit": {
+      "status": "pass",
+      "reason": "slice 4 local coordination + OpenCode runner verified across all five levels",
+      "evidence": "lint: node --check on server.mjs, state.mjs, runner.mjs, committer.mjs, bridge.js, app.js, sprites.js all exit 0. unit: node --test across all six test files -> 44/44 pass (state 9: parallel leases, etag staleness, turn leases, atomic writes, log cursor/resync, drift; runner 9: lease lifecycle, 409 refusal, session reuse, fork, streamed deltas, citations, argv-only safety, SIGTERM timeout; integration 5: runner-backed ask shape, 409 concurrent turn, changes/verify routes, fork endpoint, committer verify; existing 21 unchanged). integration: live loopback server /api/health ok, /api/changes {entries:[],nextCursor:0,resync:false}, /api/verify {ok:true,drift:[]}; playwright-rs loaded live page with sprites.js,app.js,bridge.js and all 4 bots. walkthrough: /tmp/opencode/unibot-three-pane.png inspected at 1440px \u2014 unchanged three-pane shell after backend wiring. tours: CDP 1440x900 grid 272/848/320 no overflow; 480x900 scrollWidth==innerWidth==480, both drawers fully hidden, toggles present, composer 456px; reduced-motion reload -> 4 bots, 8 sprites, 0 wait-spawns. brief/doctor remain deterministic; runner is opt-in via UNIBOT_USE_OPENCODE=1; no real model called in tests. Re-alignment 2 recorded for local-coordination boundary.",
+      "recorded_at": "2026-11-18T16:06:36Z"
+    },
+    "integration": {
+      "status": "pass",
+      "reason": "slice 4 local coordination + OpenCode runner verified across all five levels",
+      "evidence": "lint: node --check on server.mjs, state.mjs, runner.mjs, committer.mjs, bridge.js, app.js, sprites.js all exit 0. unit: node --test across all six test files -> 44/44 pass (state 9: parallel leases, etag staleness, turn leases, atomic writes, log cursor/resync, drift; runner 9: lease lifecycle, 409 refusal, session reuse, fork, streamed deltas, citations, argv-only safety, SIGTERM timeout; integration 5: runner-backed ask shape, 409 concurrent turn, changes/verify routes, fork endpoint, committer verify; existing 21 unchanged). integration: live loopback server /api/health ok, /api/changes {entries:[],nextCursor:0,resync:false}, /api/verify {ok:true,drift:[]}; playwright-rs loaded live page with sprites.js,app.js,bridge.js and all 4 bots. walkthrough: /tmp/opencode/unibot-three-pane.png inspected at 1440px \u2014 unchanged three-pane shell after backend wiring. tours: CDP 1440x900 grid 272/848/320 no overflow; 480x900 scrollWidth==innerWidth==480, both drawers fully hidden, toggles present, composer 456px; reduced-motion reload -> 4 bots, 8 sprites, 0 wait-spawns. brief/doctor remain deterministic; runner is opt-in via UNIBOT_USE_OPENCODE=1; no real model called in tests. Re-alignment 2 recorded for local-coordination boundary.",
+      "recorded_at": "2026-11-18T16:06:36Z"
+    },
+    "walkthrough": {
+      "status": "pass",
+      "reason": "slice 4 local coordination + OpenCode runner verified across all five levels",
+      "evidence": "lint: node --check on server.mjs, state.mjs, runner.mjs, committer.mjs, bridge.js, app.js, sprites.js all exit 0. unit: node --test across all six test files -> 44/44 pass (state 9: parallel leases, etag staleness, turn leases, atomic writes, log cursor/resync, drift; runner 9: lease lifecycle, 409 refusal, session reuse, fork, streamed deltas, citations, argv-only safety, SIGTERM timeout; integration 5: runner-backed ask shape, 409 concurrent turn, changes/verify routes, fork endpoint, committer verify; existing 21 unchanged). integration: live loopback server /api/health ok, /api/changes {entries:[],nextCursor:0,resync:false}, /api/verify {ok:true,drift:[]}; playwright-rs loaded live page with sprites.js,app.js,bridge.js and all 4 bots. walkthrough: /tmp/opencode/unibot-three-pane.png inspected at 1440px \u2014 unchanged three-pane shell after backend wiring. tours: CDP 1440x900 grid 272/848/320 no overflow; 480x900 scrollWidth==innerWidth==480, both drawers fully hidden, toggles present, composer 456px; reduced-motion reload -> 4 bots, 8 sprites, 0 wait-spawns. brief/doctor remain deterministic; runner is opt-in via UNIBOT_USE_OPENCODE=1; no real model called in tests. Re-alignment 2 recorded for local-coordination boundary.",
+      "recorded_at": "2026-11-18T16:06:36Z"
+    },
+    "tours": {
+      "status": "pass",
+      "reason": "slice 4 local coordination + OpenCode runner verified across all five levels",
+      "evidence": "lint: node --check on server.mjs, state.mjs, runner.mjs, committer.mjs, bridge.js, app.js, sprites.js all exit 0. unit: node --test across all six test files -> 44/44 pass (state 9: parallel leases, etag staleness, turn leases, atomic writes, log cursor/resync, drift; runner 9: lease lifecycle, 409 refusal, session reuse, fork, streamed deltas, citations, argv-only safety, SIGTERM timeout; integration 5: runner-backed ask shape, 409 concurrent turn, changes/verify routes, fork endpoint, committer verify; existing 21 unchanged). integration: live loopback server /api/health ok, /api/changes {entries:[],nextCursor:0,resync:false}, /api/verify {ok:true,drift:[]}; playwright-rs loaded live page with sprites.js,app.js,bridge.js and all 4 bots. walkthrough: /tmp/opencode/unibot-three-pane.png inspected at 1440px \u2014 unchanged three-pane shell after backend wiring. tours: CDP 1440x900 grid 272/848/320 no overflow; 480x900 scrollWidth==innerWidth==480, both drawers fully hidden, toggles present, composer 456px; reduced-motion reload -> 4 bots, 8 sprites, 0 wait-spawns. brief/doctor remain deterministic; runner is opt-in via UNIBOT_USE_OPENCODE=1; no real model called in tests. Re-alignment 2 recorded for local-coordination boundary.",
+      "recorded_at": "2026-11-18T16:06:36Z"
+    }
+  },
+  "levels": {
+    "lint": {
+      "status": "pass",
+      "reason": "slice 4 local coordination + OpenCode runner verified across all five levels",
+      "evidence": "lint: node --check on server.mjs, state.mjs, runner.mjs, committer.mjs, bridge.js, app.js, sprites.js all exit 0. unit: node --test across all six test files -> 44/44 pass (state 9: parallel leases, etag staleness, turn leases, atomic writes, log cursor/resync, drift; runner 9: lease lifecycle, 409 refusal, session reuse, fork, streamed deltas, citations, argv-only safety, SIGTERM timeout; integration 5: runner-backed ask shape, 409 concurrent turn, changes/verify routes, fork endpoint, committer verify; existing 21 unchanged). integration: live loopback server /api/health ok, /api/changes {entries:[],nextCursor:0,resync:false}, /api/verify {ok:true,drift:[]}; playwright-rs loaded live page with sprites.js,app.js,bridge.js and all 4 bots. walkthrough: /tmp/opencode/unibot-three-pane.png inspected at 1440px \u2014 unchanged three-pane shell after backend wiring. tours: CDP 1440x900 grid 272/848/320 no overflow; 480x900 scrollWidth==innerWidth==480, both drawers fully hidden, toggles present, composer 456px; reduced-motion reload -> 4 bots, 8 sprites, 0 wait-spawns. brief/doctor remain deterministic; runner is opt-in via UNIBOT_USE_OPENCODE=1; no real model called in tests. Re-alignment 2 recorded for local-coordination boundary.",
+      "recorded_at": "2026-11-18T16:06:36Z"
+    },
+    "unit": {
+      "status": "pass",
+      "reason": "slice 4 local coordination + OpenCode runner verified across all five levels",
+      "evidence": "lint: node --check on server.mjs, state.mjs, runner.mjs, committer.mjs, bridge.js, app.js, sprites.js all exit 0. unit: node --test across all six test files -> 44/44 pass (state 9: parallel leases, etag staleness, turn leases, atomic writes, log cursor/resync, drift; runner 9: lease lifecycle, 409 refusal, session reuse, fork, streamed deltas, citations, argv-only safety, SIGTERM timeout; integration 5: runner-backed ask shape, 409 concurrent turn, changes/verify routes, fork endpoint, committer verify; existing 21 unchanged). integration: live loopback server /api/health ok, /api/changes {entries:[],nextCursor:0,resync:false}, /api/verify {ok:true,drift:[]}; playwright-rs loaded live page with sprites.js,app.js,bridge.js and all 4 bots. walkthrough: /tmp/opencode/unibot-three-pane.png inspected at 1440px \u2014 unchanged three-pane shell after backend wiring. tours: CDP 1440x900 grid 272/848/320 no overflow; 480x900 scrollWidth==innerWidth==480, both drawers fully hidden, toggles present, composer 456px; reduced-motion reload -> 4 bots, 8 sprites, 0 wait-spawns. brief/doctor remain deterministic; runner is opt-in via UNIBOT_USE_OPENCODE=1; no real model called in tests. Re-alignment 2 recorded for local-coordination boundary.",
+      "recorded_at": "2026-11-18T16:06:36Z"
+    },
+    "integration": {
+      "status": "pass",
+      "reason": "slice 4 local coordination + OpenCode runner verified across all five levels",
+      "evidence": "lint: node --check on server.mjs, state.mjs, runner.mjs, committer.mjs, bridge.js, app.js, sprites.js all exit 0. unit: node --test across all six test files -> 44/44 pass (state 9: parallel leases, etag staleness, turn leases, atomic writes, log cursor/resync, drift; runner 9: lease lifecycle, 409 refusal, session reuse, fork, streamed deltas, citations, argv-only safety, SIGTERM timeout; integration 5: runner-backed ask shape, 409 concurrent turn, changes/verify routes, fork endpoint, committer verify; existing 21 unchanged). integration: live loopback server /api/health ok, /api/changes {entries:[],nextCursor:0,resync:false}, /api/verify {ok:true,drift:[]}; playwright-rs loaded live page with sprites.js,app.js,bridge.js and all 4 bots. walkthrough: /tmp/opencode/unibot-three-pane.png inspected at 1440px \u2014 unchanged three-pane shell after backend wiring. tours: CDP 1440x900 grid 272/848/320 no overflow; 480x900 scrollWidth==innerWidth==480, both drawers fully hidden, toggles present, composer 456px; reduced-motion reload -> 4 bots, 8 sprites, 0 wait-spawns. brief/doctor remain deterministic; runner is opt-in via UNIBOT_USE_OPENCODE=1; no real model called in tests. Re-alignment 2 recorded for local-coordination boundary.",
+      "recorded_at": "2026-11-18T16:06:36Z"
+    },
+    "walkthrough": {
+      "status": "pass",
+      "reason": "slice 4 local coordination + OpenCode runner verified across all five levels",
+      "evidence": "lint: node --check on server.mjs, state.mjs, runner.mjs, committer.mjs, bridge.js, app.js, sprites.js all exit 0. unit: node --test across all six test files -> 44/44 pass (state 9: parallel leases, etag staleness, turn leases, atomic writes, log cursor/resync, drift; runner 9: lease lifecycle, 409 refusal, session reuse, fork, streamed deltas, citations, argv-only safety, SIGTERM timeout; integration 5: runner-backed ask shape, 409 concurrent turn, changes/verify routes, fork endpoint, committer verify; existing 21 unchanged). integration: live loopback server /api/health ok, /api/changes {entries:[],nextCursor:0,resync:false}, /api/verify {ok:true,drift:[]}; playwright-rs loaded live page with sprites.js,app.js,bridge.js and all 4 bots. walkthrough: /tmp/opencode/unibot-three-pane.png inspected at 1440px \u2014 unchanged three-pane shell after backend wiring. tours: CDP 1440x900 grid 272/848/320 no overflow; 480x900 scrollWidth==innerWidth==480, both drawers fully hidden, toggles present, composer 456px; reduced-motion reload -> 4 bots, 8 sprites, 0 wait-spawns. brief/doctor remain deterministic; runner is opt-in via UNIBOT_USE_OPENCODE=1; no real model called in tests. Re-alignment 2 recorded for local-coordination boundary.",
+      "recorded_at": "2026-11-18T16:06:36Z"
+    },
+    "tours": {
+      "status": "pass",
+      "reason": "slice 4 local coordination + OpenCode runner verified across all five levels",
+      "evidence": "lint: node --check on server.mjs, state.mjs, runner.mjs, committer.mjs, bridge.js, app.js, sprites.js all exit 0. unit: node --test across all six test files -> 44/44 pass (state 9: parallel leases, etag staleness, turn leases, atomic writes, log cursor/resync, drift; runner 9: lease lifecycle, 409 refusal, session reuse, fork, streamed deltas, citations, argv-only safety, SIGTERM timeout; integration 5: runner-backed ask shape, 409 concurrent turn, changes/verify routes, fork endpoint, committer verify; existing 21 unchanged). integration: live loopback server /api/health ok, /api/changes {entries:[],nextCursor:0,resync:false}, /api/verify {ok:true,drift:[]}; playwright-rs loaded live page with sprites.js,app.js,bridge.js and all 4 bots. walkthrough: /tmp/opencode/unibot-three-pane.png inspected at 1440px \u2014 unchanged three-pane shell after backend wiring. tours: CDP 1440x900 grid 272/848/320 no overflow; 480x900 scrollWidth==innerWidth==480, both drawers fully hidden, toggles present, composer 456px; reduced-motion reload -> 4 bots, 8 sprites, 0 wait-spawns. brief/doctor remain deterministic; runner is opt-in via UNIBOT_USE_OPENCODE=1; no real model called in tests. Re-alignment 2 recorded for local-coordination boundary.",
+      "recorded_at": "2026-11-18T16:06:36Z"
+    }
+  },
+  "checks": {
+    "lint": {
+      "status": "pass",
+      "reason": "slice 4 local coordination + OpenCode runner verified across all five levels",
+      "evidence": "lint: node --check on server.mjs, state.mjs, runner.mjs, committer.mjs, bridge.js, app.js, sprites.js all exit 0. unit: node --test across all six test files -> 44/44 pass (state 9: parallel leases, etag staleness, turn leases, atomic writes, log cursor/resync, drift; runner 9: lease lifecycle, 409 refusal, session reuse, fork, streamed deltas, citations, argv-only safety, SIGTERM timeout; integration 5: runner-backed ask shape, 409 concurrent turn, changes/verify routes, fork endpoint, committer verify; existing 21 unchanged). integration: live loopback server /api/health ok, /api/changes {entries:[],nextCursor:0,resync:false}, /api/verify {ok:true,drift:[]}; playwright-rs loaded live page with sprites.js,app.js,bridge.js and all 4 bots. walkthrough: /tmp/opencode/unibot-three-pane.png inspected at 1440px \u2014 unchanged three-pane shell after backend wiring. tours: CDP 1440x900 grid 272/848/320 no overflow; 480x900 scrollWidth==innerWidth==480, both drawers fully hidden, toggles present, composer 456px; reduced-motion reload -> 4 bots, 8 sprites, 0 wait-spawns. brief/doctor remain deterministic; runner is opt-in via UNIBOT_USE_OPENCODE=1; no real model called in tests. Re-alignment 2 recorded for local-coordination boundary.",
+      "recorded_at": "2026-11-18T16:06:36Z"
+    },
+    "unit": {
+      "status": "pass",
+      "reason": "slice 4 local coordination + OpenCode runner verified across all five levels",
+      "evidence": "lint: node --check on server.mjs, state.mjs, runner.mjs, committer.mjs, bridge.js, app.js, sprites.js all exit 0. unit: node --test across all six test files -> 44/44 pass (state 9: parallel leases, etag staleness, turn leases, atomic writes, log cursor/resync, drift; runner 9: lease lifecycle, 409 refusal, session reuse, fork, streamed deltas, citations, argv-only safety, SIGTERM timeout; integration 5: runner-backed ask shape, 409 concurrent turn, changes/verify routes, fork endpoint, committer verify; existing 21 unchanged). integration: live loopback server /api/health ok, /api/changes {entries:[],nextCursor:0,resync:false}, /api/verify {ok:true,drift:[]}; playwright-rs loaded live page with sprites.js,app.js,bridge.js and all 4 bots. walkthrough: /tmp/opencode/unibot-three-pane.png inspected at 1440px \u2014 unchanged three-pane shell after backend wiring. tours: CDP 1440x900 grid 272/848/320 no overflow; 480x900 scrollWidth==innerWidth==480, both drawers fully hidden, toggles present, composer 456px; reduced-motion reload -> 4 bots, 8 sprites, 0 wait-spawns. brief/doctor remain deterministic; runner is opt-in via UNIBOT_USE_OPENCODE=1; no real model called in tests. Re-alignment 2 recorded for local-coordination boundary.",
+      "recorded_at": "2026-11-18T16:06:36Z"
+    },
+    "integration": {
+      "status": "pass",
+      "reason": "slice 4 local coordination + OpenCode runner verified across all five levels",
+      "evidence": "lint: node --check on server.mjs, state.mjs, runner.mjs, committer.mjs, bridge.js, app.js, sprites.js all exit 0. unit: node --test across all six test files -> 44/44 pass (state 9: parallel leases, etag staleness, turn leases, atomic writes, log cursor/resync, drift; runner 9: lease lifecycle, 409 refusal, session reuse, fork, streamed deltas, citations, argv-only safety, SIGTERM timeout; integration 5: runner-backed ask shape, 409 concurrent turn, changes/verify routes, fork endpoint, committer verify; existing 21 unchanged). integration: live loopback server /api/health ok, /api/changes {entries:[],nextCursor:0,resync:false}, /api/verify {ok:true,drift:[]}; playwright-rs loaded live page with sprites.js,app.js,bridge.js and all 4 bots. walkthrough: /tmp/opencode/unibot-three-pane.png inspected at 1440px \u2014 unchanged three-pane shell after backend wiring. tours: CDP 1440x900 grid 272/848/320 no overflow; 480x900 scrollWidth==innerWidth==480, both drawers fully hidden, toggles present, composer 456px; reduced-motion reload -> 4 bots, 8 sprites, 0 wait-spawns. brief/doctor remain deterministic; runner is opt-in via UNIBOT_USE_OPENCODE=1; no real model called in tests. Re-alignment 2 recorded for local-coordination boundary.",
+      "recorded_at": "2026-11-18T16:06:36Z"
+    },
+    "walkthrough": {
+      "status": "pass",
+      "reason": "slice 4 local coordination + OpenCode runner verified across all five levels",
+      "evidence": "lint: node --check on server.mjs, state.mjs, runner.mjs, committer.mjs, bridge.js, app.js, sprites.js all exit 0. unit: node --test across all six test files -> 44/44 pass (state 9: parallel leases, etag staleness, turn leases, atomic writes, log cursor/resync, drift; runner 9: lease lifecycle, 409 refusal, session reuse, fork, streamed deltas, citations, argv-only safety, SIGTERM timeout; integration 5: runner-backed ask shape, 409 concurrent turn, changes/verify routes, fork endpoint, committer verify; existing 21 unchanged). integration: live loopback server /api/health ok, /api/changes {entries:[],nextCursor:0,resync:false}, /api/verify {ok:true,drift:[]}; playwright-rs loaded live page with sprites.js,app.js,bridge.js and all 4 bots. walkthrough: /tmp/opencode/unibot-three-pane.png inspected at 1440px \u2014 unchanged three-pane shell after backend wiring. tours: CDP 1440x900 grid 272/848/320 no overflow; 480x900 scrollWidth==innerWidth==480, both drawers fully hidden, toggles present, composer 456px; reduced-motion reload -> 4 bots, 8 sprites, 0 wait-spawns. brief/doctor remain deterministic; runner is opt-in via UNIBOT_USE_OPENCODE=1; no real model called in tests. Re-alignment 2 recorded for local-coordination boundary.",
+      "recorded_at": "2026-11-18T16:06:36Z"
+    },
+    "tours": {
+      "status": "pass",
+      "reason": "slice 4 local coordination + OpenCode runner verified across all five levels",
+      "evidence": "lint: node --check on server.mjs, state.mjs, runner.mjs, committer.mjs, bridge.js, app.js, sprites.js all exit 0. unit: node --test across all six test files -> 44/44 pass (state 9: parallel leases, etag staleness, turn leases, atomic writes, log cursor/resync, drift; runner 9: lease lifecycle, 409 refusal, session reuse, fork, streamed deltas, citations, argv-only safety, SIGTERM timeout; integration 5: runner-backed ask shape, 409 concurrent turn, changes/verify routes, fork endpoint, committer verify; existing 21 unchanged). integration: live loopback server /api/health ok, /api/changes {entries:[],nextCursor:0,resync:false}, /api/verify {ok:true,drift:[]}; playwright-rs loaded live page with sprites.js,app.js,bridge.js and all 4 bots. walkthrough: /tmp/opencode/unibot-three-pane.png inspected at 1440px \u2014 unchanged three-pane shell after backend wiring. tours: CDP 1440x900 grid 272/848/320 no overflow; 480x900 scrollWidth==innerWidth==480, both drawers fully hidden, toggles present, composer 456px; reduced-motion reload -> 4 bots, 8 sprites, 0 wait-spawns. brief/doctor remain deterministic; runner is opt-in via UNIBOT_USE_OPENCODE=1; no real model called in tests. Re-alignment 2 recorded for local-coordination boundary.",
+      "recorded_at": "2026-11-18T16:06:36Z"
+    }
+  },
+  "full_pass": true,
+  "verified": true,
+  "verified_at": "2026-11-18T16:06:36Z",
+  "realign_reason": "local coordination allowed: add LeaseBox-shaped state layer + OpenCode runner slice",
+  "realign_forced": false
+}

@@ -4,15 +4,20 @@ Self-contained, zero-dependency study chat. Rakazo's dark shell owns surfaces an
 prose; `glitch-console` owns the four stepped pixel sprites, their exact semantic
 hexes, and monospace citation chips. Canvas stays read-only.
 
+Extracted from `rodritimecoder/my-agent-skills` with `git subtree split`; the
+original APIV build record lives in [.apiv/uni-bot-v1](.apiv/uni-bot-v1/)
+(with its original paths preserved as history). All commands below run from
+this repository root.
+
 ## Two ways to run it
 
 ```sh
 # 1. Static / mock mode — deterministic fixtures, no CLI or network calls
-python3 -m http.server 8080 --directory pages/uni-bot
+python3 -m http.server 8080 --directory .
 # visit http://127.0.0.1:8080/
 
 # 2. Live bridge mode — fetch adapter injected by server.mjs
-node pages/uni-bot/server.mjs            # binds 127.0.0.1 only, PORT default 18766
+node server.mjs            # binds 127.0.0.1 only, PORT default 18766
 # visit http://127.0.0.1:18766/
 ```
 
@@ -114,21 +119,21 @@ distributed scheduler.
 Live run with the OpenCode runner:
 
 ```sh
-UNIBOT_USE_OPENCODE=1 node pages/uni-bot/server.mjs
+UNIBOT_USE_OPENCODE=1 node server.mjs
 # optional: UNIBOT_AGENT=<agent> UNIBOT_MODEL=provider/model#variant
 ```
 
 ## Verify
 
 ```sh
-node --check pages/uni-bot/app.js
-node --check pages/uni-bot/sprites.js
-node --check pages/uni-bot/server.mjs
-node --check pages/uni-bot/bridge.js
-node --check pages/uni-bot/state.mjs
-node --check pages/uni-bot/runner.mjs
-node --check pages/uni-bot/committer.mjs
-node --test  pages/uni-bot/*.test.mjs
+node --check app.js
+node --check sprites.js
+node --check server.mjs
+node --check bridge.js
+node --check state.mjs
+node --check runner.mjs
+node --check committer.mjs
+node --test  *.test.mjs test.mjs
 ```
 
 All 44 tests pass. `runner.test.mjs`, `state.test.mjs` and
