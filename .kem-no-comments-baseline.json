@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "app.js": 15,
+    "bridge.js": 7,
+    "committer.mjs": 4,
+    "routine.test.mjs": 4,
+    "runner.mjs": 20,
+    "runner.test.mjs": 3,
+    "server.mjs": 11,
+    "server.test.mjs": 2,
+    "sprites.js": 29,
+    "state.mjs": 1,
+    "styles.css": 13,
+    "tokens.css": 11
+  },
+  "total": 120
+}
