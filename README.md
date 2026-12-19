@@ -41,7 +41,7 @@ the bot rail is also a drawer. Both drawers work at 480px without overflow.
 - **Live bridge** (`server.mjs`): dependency-free HTTP server, loopback only.
   - `GET /api/health` → `{status:"ok"}`
   - `POST /api/ask {question}` → `{answer, citations:[{path,locator}], grounded}`;
-    calls `uni ask` / local `rg` over `/home/rodri/University`, 500-char question
+    calls `uni ask` / local `rg` over `~/University`, 500-char question
     cap, 8 KB body cap, 10 s timeout, spawn-with-args (no shell interpolation).
     No evidence → `grounded:false` and an explicit "no local evidence found —
     check Canvas?" answer, never a fabricated citation.
@@ -109,7 +109,7 @@ distributed scheduler.
   tests; no real model is called in the test suite.
 - `committer.mjs` — `node committer.mjs run` replays recorded artifact writes
   into `git-sync guarded-commit` on `UNIBOT_REPO` (default
-  `/home/rodri/University`); `node committer.mjs verify` fails on drift. Git
+  `~/University`); `node committer.mjs verify` fails on drift. Git
   stays the record.
 - **Opt-in**: set `UNIBOT_USE_OPENCODE=1` on `server.mjs` to route `/api/ask`
   through the runner. Without it, the deterministic `uni`/`rg` path is used.
